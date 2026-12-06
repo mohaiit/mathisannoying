@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Clear, quick maths lessons and practice for class 10 students.">
+  <title>Maths, Made Clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">
+
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Maths, Made Clear home">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>maths<span class="brand-light">made clear</span></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#home" data-view="home"><span aria-hidden="true">⌂</span> Learn</a>
+        <a class="nav-link" href="#ask" data-view="ask"><span aria-hidden="true">✎</span> Ask the tutor</a>
+        <a class="nav-link" href="#practice" data-view="practice"><span aria-hidden="true">✳</span> Quick practice</a>
+      </nav>
+      <div class="side-progress">
+        <div class="side-label">YOUR PROGRESS</div>
+        <div class="progress-number"><strong id="progress-count">0</strong><span> / 8 topics</span></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <p>Every topic starts with one small step.</p>
+      </div>
+      <div class="sidebar-note"><span class="note-spark" aria-hidden="true">✳</span><span>Small steps.<br>Big understanding.</span></div>
+    </aside>
+
+    <main class="main-content">
+      <section id="home-view" class="view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR NEXT STEP STARTS HERE</p>
+            <h1>Maths, made <em>clear.</em></h1>
+            <p class="welcome-copy">Pick a topic. Get the idea. Try one.</p>
+          </div>
+          <div class="math-doodle" aria-hidden="true">
+            <span class="doodle-plus">+</span><span class="doodle-equals">=</span>
+            <div class="doodle-figure"><span></span><i></i><b></b></div>
+            <span class="doodle-dot"></span>
+          </div>
+        </div>
+
+        <section class="ask-strip" aria-labelledby="ask-strip-title">
+          <div class="ask-strip-copy"><span class="ask-spark" aria-hidden="true">✳</span><div><h2 id="ask-strip-title">Stuck on something?</h2><p>Ask a question. Get it explained simply.</p></div></div>
+          <form id="home-ask-form" class="ask-composer">
+            <label class="sr-only" for="home-question">What are you stuck on?</label>
+            <input id="home-question" type="text" maxlength="4000" placeholder="e.g. Why does x² + 5x + 6 factor?" required>
+            <button type="submit" aria-label="Explain this question">Explain <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <div class="section-heading">
+          <div><h2>Choose your topic</h2><p id="topic-count">8 short lessons</p></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Find a topic" aria-label="Find a topic"></label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter topics">
+          <button class="filter-chip selected" data-filter="All" type="button">All topics</button>
+          <button class="filter-chip" data-filter="Algebra" type="button">Algebra</button>
+          <button class="filter-chip" data-filter="Geometry" type="button">Geometry</button>
+          <button class="filter-chip" data-filter="Numbers" type="button">Numbers &amp; data</button>
+        </div>
+        <div class="topic-grid" id="topic-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No topic matches that search. Try another word.</p>
+        <footer class="page-footer">Take it one question at a time <span aria-hidden="true">✳</span></footer>
+      </section>
+
+      <section id="lesson-view" class="view lesson-view" hidden>
+        <button class="back-link" id="back-home" type="button"><span aria-hidden="true">←</span> All topics</button>
+        <div id="lesson-content"></div>
+      </section>
+
+      <section id="practice-view" class="view" hidden>
+        <div class="practice-heading">
+          <p class="eyebrow">A LITTLE PRACTICE GOES A LONG WAY</p>
+          <h1>Quick <em>practice.</em></h1>
+          <p class="welcome-copy">One question from each topic. No timer, no pressure.</p>
+        </div>
+        <div class="practice-list" id="practice-list"></div>
+      </section>
+
+      <section id="ask-view" class="view ask-view" hidden>
+        <button class="back-link" id="back-from-ask" type="button"><span aria-hidden="true">←</span> Back to learning</button>
+        <div id="ask-intro" class="ask-intro">
+          <p class="eyebrow">NO QUESTION IS TOO SMALL</p>
+          <h1>What’s confusing?</h1>
+          <p class="welcome-copy">Type it how you’d ask a teacher. We’ll take it one step at a time.</p>
+          <form id="tutor-form" class="tutor-form">
+            <label for="tutor-question">Your question</label>
+            <textarea id="tutor-question" rows="3" maxlength="4000" placeholder="What does ‘factorise’ mean?" required></textarea>
+            <div class="tutor-form-footer"><span>Ask about any area of maths · up to 4,000 characters</span><button class="primary-button" type="submit">Explain it <span aria-hidden="true">→</span></button></div>
+          </form>
+          <p class="privacy-note">The tutor runs on this computer using Ollama. Math questions are answered locally; non-math questions get a polite redirect.</p>
+        </div>
+        <section id="answer-page" class="answer-page" aria-live="polite" hidden>
+          <p class="eyebrow">YOUR QUESTION</p>
+          <h1>Let’s make it <em>clear.</em></h1>
+          <blockquote id="asked-question"></blockquote>
+          <article class="answer-card">
+            <div class="answer-card-label"><span class="answer-spark" aria-hidden="true">✳</span> THE SIMPLE EXPLANATION</div>
+            <div id="answer-body" class="answer-body"></div>
+            <div id="answer-status" class="answer-status" role="status" aria-live="polite" hidden>
+              <span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="answer-status-text">Waking up the math tutor…</span>
+            </div>
+          </article>
+          <p id="answer-error" class="answer-error" role="alert" hidden></p>
+          <div class="answer-actions"><button class="primary-button" id="ask-another" type="button">Ask another question</button><button class="back-link" id="answer-back" type="button">Back to learning</button></div>
+        </section>
+      </section>
+    </main>
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home" data-view="home"><span aria-hidden="true">⌂</span> Learn</a>
+      <a class="nav-link" href="#ask" data-view="ask"><span aria-hidden="true">✎</span> Ask</a>
+      <a class="nav-link" href="#practice" data-view="practice"><span aria-hidden="true">✳</span> Practice</a>
+    </nav>
+  </div>
+<script>
+const topics = [
+  {
+    id: "algebra", title: "Algebra", category: "Algebra", icon: "x²", tone: "green",
+    intro: "Algebra is arithmetic where a letter stands in for a number we don't know yet. The goal is to get that letter on its own.",
+    idea: "Keep both sides balanced",
+    detail: "Whatever you do to one side of an equation, do to the other. Think of the equals sign like a balanced scale.",
+    formula: "3x + 5 = 20",
+    steps: ["Subtract 5 from both sides: 3x = 15", "Divide both sides by 3: x = 5", "Check: 3 × 5 + 5 = 20 ✓"],
+    question: "Solve: 2x + 4 = 14", options: ["4", "5", "6"], answer: "5", hint: "Subtract 4 first, then divide by 2."
+  },
+  {
+    id: "quadratics", title: "Quadratics", category: "Algebra", icon: "x²", tone: "orange",
+    intro: "A quadratic has an x² term. When it factors, you can rewrite it as two brackets and find the values of x that make it zero.",
+    idea: "Find two numbers that fit",
+    detail: "For x² + bx + c, find two numbers that multiply to c and add to b.",
+    formula: "x² + 5x + 6 = 0",
+    steps: ["The numbers 2 and 3 multiply to 6 and add to 5", "Factor: (x + 2)(x + 3) = 0", "So x = −2 or x = −3"],
+    question: "Factor x² + 7x + 12", options: ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x − 3)(x − 4)"], answer: "(x + 3)(x + 4)", hint: "Which pair multiplies to 12 and adds to 7?"
+  },
+  {
+    id: "trigonometry", title: "Trigonometry", category: "Geometry", icon: "△", tone: "blue",
+    intro: "Trigonometry connects an angle in a right-angled triangle to the lengths of its sides. Remember SOH CAH TOA.",
+    idea: "Pick the sides, then pick the ratio",
+    detail: "For angle θ: sine uses opposite and hypotenuse; cosine uses adjacent and hypotenuse; tangent uses opposite and adjacent.",
+    formula: "sin θ = opposite ÷ hypotenuse",
+    steps: ["Find the angle you're working with", "Label opposite, adjacent and hypotenuse from that angle", "Choose sin, cos or tan to match the sides you know"],
+    question: "Which ratio is opposite ÷ hypotenuse?", options: ["sin", "cos", "tan"], answer: "sin", hint: "Use the first part of SOH CAH TOA."
+  },
+  {
+    id: "coordinate", title: "Coordinate Geometry", category: "Geometry", icon: "↗", tone: "pink",
+    intro: "Coordinates tell you where a point sits on a grid. The first number moves across; the second moves up or down.",
+    idea: "Slope tells you how steep a line is",
+    detail: "Compare how much the line rises to how far it runs. Use the same order of points for both changes.",
+    formula: "slope = (y₂ − y₁) ÷ (x₂ − x₁)",
+    steps: ["Take points (1, 2) and (3, 6)", "Rise: 6 − 2 = 4; run: 3 − 1 = 2", "Slope = 4 ÷ 2 = 2"],
+    question: "What is the slope between (0, 1) and (2, 5)?", options: ["2", "3", "4"], answer: "2", hint: "Subtract the y-values, then divide by the change in x."
+  },
+  {
+    id: "geometry", title: "Geometry", category: "Geometry", icon: "◯", tone: "green",
+    intro: "Geometry is about shapes and the rules they follow. Start with the facts you know, then use them to find what is missing.",
+    idea: "Angles on a straight line add to 180°",
+    detail: "If two angles make a straight line together, their measures must total 180°. Angles around a point total 360°.",
+    formula: "angle 1 + angle 2 = 180°",
+    steps: ["One angle on the line is 65°", "The two angles must add to 180°", "Missing angle = 180° − 65° = 115°"],
+    question: "An angle on a straight line is 120°. What is the other angle?", options: ["50°", "60°", "70°"], answer: "60°", hint: "Subtract 120° from 180°."
+  },
+  {
+    id: "mensuration", title: "Mensuration", category: "Geometry", icon: "▱", tone: "orange",
+    intro: "Mensuration helps you measure shapes. Perimeter goes around the edge; area measures the flat space inside.",
+    idea: "Rectangle area = length × width",
+    detail: "Multiply the two side lengths. Area is measured in square units, like cm² or m².",
+    formula: "A = l × w",
+    steps: ["A rectangle is 8 cm long and 3 cm wide", "Multiply: 8 × 3 = 24", "Area = 24 cm² (don't forget square units)"],
+    question: "A 7 cm by 4 cm rectangle has what area?", options: ["11 cm²", "22 cm²", "28 cm²"], answer: "28 cm²", hint: "Multiply length by width."
+  },
+  {
+    id: "statistics", title: "Statistics", category: "Numbers", icon: "▥", tone: "blue",
+    intro: "Statistics helps make sense of a group of numbers. The mean is the average, the median is the middle, and the mode appears most.",
+    idea: "Mean = total ÷ how many numbers",
+    detail: "Add every value, then divide by the number of values. The mean uses all the numbers in the set.",
+    formula: "mean = sum of values ÷ number of values",
+    steps: ["Find the mean of 2, 4 and 6", "Add them: 2 + 4 + 6 = 12", "Divide by 3 values: mean = 4"],
+    question: "What is the mean of 3, 6 and 9?", options: ["5", "6", "7"], answer: "6", hint: "Add the numbers and divide by 3."
+  },
+  {
+    id: "probability", title: "Probability", category: "Numbers", icon: "◷", tone: "pink",
+    intro: "Probability tells you how likely something is. It runs from 0 (impossible) to 1 (certain).",
+    idea: "Count the outcomes you want",
+    detail: "When outcomes are equally likely, divide the number of outcomes you want by the total number of possible outcomes.",
+    formula: "P(event) = wanted outcomes ÷ all outcomes",
+    steps: ["A fair die has 6 possible results", "Only one result is a 4", "P(rolling a 4) = 1 ÷ 6"],
+    question: "What is the chance of rolling an even number on a fair die?", options: ["1/6", "1/3", "1/2"], answer: "1/2", hint: "Three of the six results are even."
+  }
+];
+
+const storageKey = "maths-made-clear-progress";
+const state = loadState();
+let activeFilter = "All";
+let activeTopic = null;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    return { completed: Array.isArray(saved.completed) ? saved.completed : [], practiceAnswers: saved.practiceAnswers || {} };
+  } catch {
+    return { completed: [], practiceAnswers: {} };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function updateProgress() {
+  document.getElementById("progress-count").textContent = state.completed.length;
+  document.getElementById("progress-bar").style.width = `${(state.completed.length / topics.length) * 100}%`;
+}
+
+function cardMarkup(topic) {
+  const done = state.completed.includes(topic.id);
+  return `<button class="topic-card tone-${topic.tone}${done ? " done" : ""}" type="button" data-topic="${topic.id}" aria-label="Open ${topic.title}${done ? ", completed" : ""}">
+    <span class="topic-top"><span class="topic-icon" aria-hidden="true">${topic.icon}</span><span class="done-mark">DONE ✓</span></span>
+    <span class="topic-name">${topic.title}</span><span class="topic-meta">${topic.category} · 2 min</span><span class="topic-arrow" aria-hidden="true">↗</span>
+  </button>`;
+}
+
+function renderTopics() {
+  const query = document.getElementById("topic-search").value.trim().toLowerCase();
+  const shown = topics.filter(topic => {
+    const matchesFilter = activeFilter === "All" || topic.category === activeFilter;
+    const matchesSearch = `${topic.title} ${topic.category}`.toLowerCase().includes(query);
+    return matchesFilter && matchesSearch;
+  });
+  document.getElementById("topic-grid").innerHTML = shown.map(cardMarkup).join("");
+  document.getElementById("topic-count").textContent = `${shown.length} ${shown.length === 1 ? "short lesson" : "short lessons"}`;
+  document.getElementById("empty-state").hidden = shown.length !== 0;
+}
+
+function showView(name) {
+  document.getElementById("home-view").hidden = name !== "home";
+  document.getElementById("lesson-view").hidden = name !== "lesson";
+  document.getElementById("practice-view").hidden = name !== "practice";
+  document.getElementById("ask-view").hidden = name !== "ask";
+  document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.view === name || (name === "lesson" && link.dataset.view === "home")));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function lessonMarkup(topic) {
+  const example = topic.steps.map((step, index) => `<div class="worked-step"><b>${index + 1}</b><span>${step}</span></div>`).join("");
+  const options = topic.options.map(option => `<button class="answer-button" type="button" data-answer="${option}">${option}</button>`).join("");
+  return `<div class="lesson-header tone-${topic.tone}"><span class="topic-icon" aria-hidden="true">${topic.icon}</span><div><p class="eyebrow">${topic.category.toUpperCase()} · 2 MIN</p><h1>${topic.title}</h1></div></div>
+    <p class="lesson-intro">${topic.intro}</p>
+    <article class="lesson-block"><div class="block-label"><span>1</span> THE BIG IDEA</div><h2>${topic.idea}</h2><p>${topic.detail}</p><div class="formula">${topic.formula}</div></article>
+    <article class="lesson-block"><div class="block-label"><span>2</span> SEE IT WORK</div><h2>One example</h2><div class="worked-steps">${example}</div></article>
+    <article class="lesson-block quiz-block"><div class="block-label"><span>3</span> YOUR TURN</div><p class="quiz-question">${topic.question}</p><div class="answer-options">${options}</div><p class="answer-feedback" aria-live="polite"></p></article>
+    <div class="next-topic"><button class="primary-button" id="next-topic" type="button">${state.completed.includes(topic.id) ? "Back to topics" : "Finish lesson"} <span aria-hidden="true">→</span></button></div>`;
+}
+
+function openLesson(topic) {
+  activeTopic = topic;
+  document.getElementById("lesson-content").innerHTML = lessonMarkup(topic);
+  showView("lesson");
+}
+
+function answerQuestion(container, topic, answer, onCorrect) {
+  const feedback = container.querySelector(".answer-feedback");
+  const buttons = [...container.querySelectorAll(".answer-button")];
+  buttons.forEach(button => {
+    button.disabled = true;
+    if (button.dataset.answer === topic.answer) button.classList.add("correct");
+    else if (button.dataset.answer === answer) button.classList.add("incorrect");
+  });
+  if (answer === topic.answer) {
+    feedback.textContent = "That's right. Nice work!";
+    feedback.style.color = "#286644";
+    onCorrect?.();
+  } else {
+    feedback.textContent = `Not quite. ${topic.hint}`;
+    feedback.style.color = "#9f5039";
+  }
+}
+
+function renderPractice() {
+  document.getElementById("practice-list").innerHTML = topics.map(topic => {
+    const options = topic.options.map(option => `<button class="answer-button" type="button" data-answer="${option}">${option}</button>`).join("");
+    const previous = state.practiceAnswers[topic.id];
+    const result = previous ? `<p class="answer-feedback" aria-live="polite">${previous === topic.answer ? "That's right. Nice work!" : `Have another look. ${topic.hint}`}</p>` : `<p class="answer-feedback" aria-live="polite"></p>`;
+    return `<article class="practice-item tone-${topic.tone}" data-practice="${topic.id}"><div class="practice-item-heading"><span class="topic-icon" aria-hidden="true">${topic.icon}</span><strong>${topic.title}</strong></div><p class="quiz-question">${topic.question}</p><div class="answer-options">${options}</div>${result}</article>`;
+  }).join("");
+  document.querySelectorAll(".practice-item").forEach(container => {
+    const topic = topics.find(item => item.id === container.dataset.practice);
+    const previous = state.practiceAnswers[topic.id];
+    container.querySelectorAll(".answer-button").forEach(button => {
+      if (previous) {
+        button.disabled = true;
+        if (button.dataset.answer === topic.answer) button.classList.add("correct");
+        else if (button.dataset.answer === previous) button.classList.add("incorrect");
+      } else {
+        button.addEventListener("click", () => {
+          state.practiceAnswers[topic.id] = button.dataset.answer;
+          saveState();
+          answerQuestion(container, topic, button.dataset.answer);
+        });
+      }
+    });
+  });
+}
+
+function beginTutorQuestion(question) {
+  const cleanQuestion = question.trim();
+  if (!cleanQuestion) return;
+
+  const intro = document.getElementById("ask-intro");
+  const answerPage = document.getElementById("answer-page");
+  const answerBody = document.getElementById("answer-body");
+  const answerStatus = document.getElementById("answer-status");
+  const answerStatusText = document.getElementById("answer-status-text");
+  const answerError = document.getElementById("answer-error");
+  const submitButton = document.querySelector("#tutor-form button[type='submit']");
+  document.getElementById("asked-question").textContent = cleanQuestion;
+  answerBody.textContent = "";
+  answerBody.classList.add("is-loading");
+  answerBody.classList.remove("is-streaming");
+  answerStatus.hidden = false;
+  answerStatusText.textContent = "Waking up the math tutor…";
+  answerError.hidden = true;
+  intro.hidden = true;
+  answerPage.hidden = false;
+  showView("ask");
+
+  let statusIndex = 0;
+  const statusMessages = [
+    "Waking up the math tutor…",
+    "Working through the steps…",
+    "Checking the calculation…",
+    "Writing your explanation…"
+  ];
+  const statusTimer = window.setInterval(() => {
+    statusIndex = Math.min(statusIndex + 1, statusMessages.length - 1);
+    answerStatusText.textContent = statusMessages[statusIndex];
+  }, 7000);
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Thinking...";
+  }
+
+  (async () => {
+    try {
+      const response = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: cleanQuestion })
+      });
+      if (response.status === 404 || response.status === 405) {
+        throw new Error("The tutor API isn't available here. Start the website with node server1.js and open http://localhost:3000 (not VS Code Live Server).");
+      }
+      if (!response.ok) {
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+        throw new Error(data?.error || `The tutor service returned an error (${response.status}).`);
+      }
+      if (!response.body || !response.headers.get("content-type")?.includes("application/x-ndjson")) {
+        throw new Error("The tutor returned an unexpected response. Restart the website server and try again.");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = "";
+      let receivedAnswer = false;
+      let isDone = false;
+      const handleEvent = line => {
+        if (!line.trim()) return;
+        const event = JSON.parse(line);
+        if (event.type === "error") throw new Error(event.error || "The tutor stopped before finishing the answer.");
+        if (event.type === "token" && typeof event.text === "string") {
+          receivedAnswer = true;
+          answerStatus.hidden = true;
+          answerBody.classList.remove("is-loading");
+          answerBody.classList.add("is-streaming");
+          answerBody.textContent += event.text;
+        }
+        if (event.type === "done") isDone = true;
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        pending += decoder.decode(value, { stream: !done });
+        const lines = pending.split("\n");
+        pending = lines.pop() || "";
+        lines.forEach(handleEvent);
+        if (done) break;
+      }
+      if (pending.trim()) handleEvent(pending);
+      if (!receivedAnswer || !answerBody.textContent.trim()) throw new Error("The tutor returned an empty answer. Try asking in a different way.");
+      if (!isDone) throw new Error("The tutor connection ended before the answer was complete. Please try again.");
+    } catch (error) {
+      answerBody.textContent = "";
+      answerError.textContent = error.message || "The tutor couldn't be reached. Start the website server and try again.";
+      answerError.hidden = false;
+    } finally {
+      window.clearInterval(statusTimer);
+      answerStatus.hidden = true;
+      answerBody.classList.remove("is-loading");
+      answerBody.classList.remove("is-streaming");
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Explain it <span aria-hidden="true">→</span>';
+      }
+    }
+  })();
+}
+
+function resetTutor() {
+  document.getElementById("ask-intro").hidden = false;
+  document.getElementById("answer-page").hidden = true;
+  document.getElementById("answer-error").hidden = true;
+  document.getElementById("tutor-question").value = "";
+  showView("ask");
+  document.getElementById("tutor-question").focus();
+}
+
+document.getElementById("topic-grid").addEventListener("click", event => {
+  const card = event.target.closest("[data-topic]");
+  if (card) openLesson(topics.find(topic => topic.id === card.dataset.topic));
+});
+
+document.querySelectorAll(".filter-chip").forEach(button => button.addEventListener("click", () => {
+  activeFilter = button.dataset.filter;
+  document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("selected", chip === button));
+  renderTopics();
+}));
+
+document.getElementById("topic-search").addEventListener("input", renderTopics);
+document.getElementById("back-home").addEventListener("click", () => showView("home"));
+document.getElementById("back-from-ask").addEventListener("click", () => showView("home"));
+document.getElementById("answer-back").addEventListener("click", () => showView("home"));
+document.getElementById("ask-another").addEventListener("click", resetTutor);
+
+document.getElementById("home-ask-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const question = document.getElementById("home-question").value;
+  document.getElementById("tutor-question").value = question;
+  beginTutorQuestion(question);
+});
+
+document.getElementById("tutor-form").addEventListener("submit", event => {
+  event.preventDefault();
+  beginTutorQuestion(document.getElementById("tutor-question").value);
+});
+
+document.getElementById("lesson-content").addEventListener("click", event => {
+  const answerButton = event.target.closest(".answer-button");
+  if (answerButton && activeTopic) {
+    const quiz = answerButton.closest(".quiz-block");
+    answerQuestion(quiz, activeTopic, answerButton.dataset.answer, () => {
+      if (!state.completed.includes(activeTopic.id)) state.completed.push(activeTopic.id);
+      saveState();
+      updateProgress();
+    });
+  }
+  if (event.target.closest("#next-topic")) showView("home");
+});
+
+document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", event => {
+  event.preventDefault();
+  if (link.dataset.view === "ask") {
+    document.getElementById("ask-intro").hidden = false;
+    document.getElementById("answer-page").hidden = true;
+  }
+  showView(link.dataset.view);
+  if (link.dataset.view === "practice") renderPractice();
+}));
+
+renderTopics();
+updateProgress();
+  </script>
+</body>
+</html>
