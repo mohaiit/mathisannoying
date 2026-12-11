@@ -1,0 +1,12 @@
+{
+  "name": "maths-made-clear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A maths learning website with a hosted AI tutor",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
